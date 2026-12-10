@@ -1,47 +1,425 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>PAIR CODE</title>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
-  <style>
-    body {
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      height: 100vh;
-      margin: 0;
-      background-color: #141414;
-      background-repeat: no-repeat;
-      background-position: center;
-      background-size: cover;
-      font-family: 'Arial', sans-serif;
-      color: #fff; /* Set the text color to white */
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CHATHURA ADVANCED</title>
 
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: #030b15;
+    font-family: Arial, sans-serif;
+    color: white;
+    overflow-x: hidden;
+    padding: 20px 10px;
+}
+
+/* Animated Grid Background */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,145,255,.07) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,145,255,.07) 1px, transparent 1px);
+    background-size: 35px 35px;
+    animation: gridMove 15s linear infinite;
+    z-index: -1;
+}
+
+@keyframes gridMove {
+    from { background-position: 0 0; }
+    to { background-position: 70px 70px; }
+}
+
+/* Main Card */
+
+.container {
+    width: 100%;
+    max-width: 490px;
+    min-height: 800px;
+    padding: 48px 38px;
+    background: rgba(5, 16, 30, 0.96);
+    border: 1px solid rgba(0, 153, 255, 0.22);
+    border-radius: 48px;
+    box-shadow: 0 0 40px rgba(0, 140, 255, 0.08);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Logo */
+
+.logo {
+    width: 108px;
+    height: 108px;
+    border-radius: 50%;
+    margin: 0 auto 32px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #071c35, #0c3455);
+    border: 2px solid #00bfff;
+    box-shadow: 0 0 25px rgba(0, 174, 255, 0.3);
+    font-size: 48px;
+    color: #00bfff;
+}
+
+h1 {
+    font-size: 39px;
+    font-weight: 900;
+    letter-spacing: -1px;
+    margin-bottom: 15px;
+}
+
+h1 span {
+    color: #079fff;
+}
+
+.subtitle {
+    color: #657487;
+    font-size: 13px;
+    letter-spacing: 4px;
+    font-weight: bold;
+    margin-bottom: 28px;
+}
+
+/* Number Input */
+
+.input-container {
+    margin-top: 35px;
+    width: 100%;
+}
+
+.input-container input {
+    width: 100%;
+    height: 66px;
+    border-radius: 40px;
+    border: 1px solid rgba(255,255,255,0.13);
+    background: #070c16;
+    color: white;
+    outline: none;
+    text-align: center;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    transition: 0.3s;
+}
+
+.input-container input:focus {
+    border-color: #00aaff;
+    box-shadow: 0 0 18px rgba(0,170,255,0.2);
+}
+
+.input-container input::placeholder {
+    color: #77808e;
+}
+
+/* Generate Button */
+
+#submit {
+    margin-top: 24px;
+    width: 100%;
+    height: 63px;
+    border: none;
+    border-radius: 40px;
+    background: linear-gradient(100deg, #078cff, #00c6f5);
+    color: #00101d;
+    font-size: 16px;
+    font-weight: 900;
+    letter-spacing: 2px;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 8px 25px rgba(0,150,255,0.2);
+}
+
+#submit:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 35px rgba(0,170,255,0.4);
+}
+
+#submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+/* Pair Code */
+
+.code-title {
+    color: #647487;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-top: 32px;
+    margin-bottom: 20px;
+}
+
+#pair {
+    min-height: 104px;
+    width: 100%;
+    border: 2px dashed rgba(0,140,255,0.28);
+    border-radius: 25px;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    overflow-wrap: anywhere;
+}
+
+#copy {
+    color: #398fff;
+    font-size: 27px;
+    font-weight: 900;
+    letter-spacing: 9px;
+    cursor: pointer;
+}
+
+#copy span {
+    color: #398fff !important;
+}
+
+#copy:hover {
+    color: #00c6ff;
+}
+
+/* Loading */
+
+#loading-spinner {
+    display: none;
+    color: #00bfff;
+    margin-top: 20px;
+    font-size: 25px;
+}
+
+.fa-spinner {
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Status Footer */
+
+.footer {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    margin-top: 30px;
+    padding-top: 27px;
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    color: #667487;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    background: #19c56b;
+    border-radius: 50%;
+    margin-right: 7px;
+    box-shadow: 0 0 10px rgba(25,197,107,.5);
+}
+
+@media(max-width: 500px) {
     .container {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
+        padding: 45px 25px;
+        min-height: 750px;
+        border-radius: 38px;
     }
 
-    .box {
-      width: 300px;
-      height: 330px;
-      padding: 20px;
-      position: relative;
-      text-align: center;
-      background-color: #a20000; /* Update background color */
-      border-radius: 10px;
-      transform: perspective(1000px) rotateY(0deg);
-      box-shadow: 0 0 20px rgba(0, 0, 0, 0.7);
-      position: relative;
+    h1 {
+        font-size: 34px;
     }
 
-    #text {
-      color: #ffffff; /* Set the text color to black (#000) */
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
     }
+
+    #submit {
+        font-size: 13px;
+        letter-spacing: 1.5px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="logo">
+        <i class="fas fa-user-astronaut"></i>
+    </div>
+
+    <h1><span>CHATHURA</span>-ADVANCED</h1>
+
+    <div class="subtitle">
+        SECURE PAIRING TERMINAL
+    </div>
+
+    <div class="input-container">
+
+        <input
+            type="tel"
+            id="number"
+            placeholder="9474xxxxxxxx"
+            autocomplete="tel"
+        >
+
+        <button id="submit">
+            GENERATE PAIR CODE <i class="fas fa-arrow-right"></i>
+        </button>
+
+    </div>
+
+    <div id="loading-spinner">
+        <i class="fas fa-spinner fa-spin"></i>
+        <p style="font-size:12px;margin-top:12px;">
+            GENERATING YOUR PAIR CODE...
+        </p>
+    </div>
+
+    <div class="code-title">
+        YOUR CONNECTION CODE
+    </div>
+
+    <main id="pair">
+        <span style="color:#398fff;letter-spacing:9px;font-size:27px;">
+            - - - - - - - -
+        </span>
+    </main>
+
+    <div class="footer">
+
+        <span>
+            <i class="status-dot"></i>
+            SERVER ONLINE
+        </span>
+
+        <span>
+            <i class="fas fa-shield-alt"></i>
+            CHATHURA ADVANCED
+        </span>
+
+    </div>
+
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/axios/1.0.0-alpha.1/axios.min.js"></script>
+
+<script>
+
+let a = document.getElementById("pair");
+let b = document.getElementById("submit");
+let c = document.getElementById("number");
+
+async function Copy() {
+
+    let obj = document.getElementById("copy");
+
+    if (!obj) return;
+
+    let text = obj.innerText;
+
+    try {
+        await navigator.clipboard.writeText(text);
+
+        obj.innerText = "COPIED!";
+        obj.style.letterSpacing = "3px";
+
+        setTimeout(() => {
+            obj.innerText = text;
+            obj.style.letterSpacing = "9px";
+        }, 1000);
+
+    } catch (err) {
+        alert("Unable to copy code!");
+    }
+}
+
+b.addEventListener("click", async (e) => {
+
+    e.preventDefault();
+
+    if (!c.value) {
+
+        a.innerHTML = '<span style="color:#ff5555;font-size:13px;">❗ Enter your WhatsApp number.</span>';
+        return;
+
+    }
+
+    const bc = c.value.replace(/[^0-9]/g, "");
+
+    if (bc.length < 11) {
+
+        a.innerHTML = '<span style="color:#ff5555;font-size:13px;">❗ Invalid number format.</span>';
+        return;
+
+    }
+
+    b.disabled = true;
+
+    document.getElementById("loading-spinner").style.display = "block";
+
+    a.innerHTML = "";
+
+    try {
+
+        let { data } = await axios(`/code?number=${bc}`);
+
+        let code = data.code || "SERVICE UNAVAILABLE";
+
+        if (code !== "SERVICE UNAVAILABLE") {
+
+            a.innerHTML =
+                '<div id="copy" onclick="Copy()" title="Click to copy">' +
+                code +
+                '</div>';
+
+        } else {
+
+            a.innerHTML = '<span style="color:#ff5555;font-size:13px;">❗ Service Unavailable</span>';
+
+        }
+
+    } catch (error) {
+
+        a.innerHTML = '<span style="color:#ff5555;font-size:13px;">❗ Connection Error. Try Again.</span>';
+
+    } finally {
+
+        document.getElementById("loading-spinner").style.display = "none";
+        b.disabled = false;
+
+    }
+
+});
+
+</script>
+
+</body>
+</html>
 
     .input-container input {
       color: #ffffff; /* Set the text color to black (#000) */
