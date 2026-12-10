@@ -81,11 +81,11 @@ router.get("/", async (req, res) => {
               ""
             );
 
-            const sid = `*Chathura [The powerful WA BOT]*\n\n👉 ${string_session} 👈\n\n*This is the your Session ID, copy this id and paste into config.js file*\n\n*You can ask any question using this link*\n\n*wa.me/message/WKGLBR2PCETWD1*\n\n*You can join my whatsapp group*\n\n*https://chat.whatsapp.com/GAOhr0qNK7KEvJwbenGivZ*`;
-            const mg = `🛑 *Do not share this code to anyone* 🛑`;
+            const sid = `*Chathura [The High Powerful Whatsapp BOT]*\n\n👉 ${string_session} 👈\n\n*This is the your Session ID, copy this id and paste into config.js file*\n\n*You can ask any question using this link*\n\n*wa.me/message/WKGLBR2PCETWD1*\n\n*You can join my whatsapp group*\n\n*https://chat.whatsapp.com/GAOhr0qNK7KEvJwbenGivZ*`;
+            const mg = `🛑 *Do not share this code to anyone people* 🛑`;
             const dt = await ChathuraPairWeb.sendMessage(user_jid, {
               image: {
-                url: "https://github.com/chathumh/WEB_PAIR/blob/main/picture/WhatsApp%20Image%202026-12-06%20at%2010.58.41%20AM.jpeg?raw=true",
+                url: "https://github.com/chathumh/WEB_PAIR/blob/main/picture/WhatsApp%20Image%202026-12-06%20at%2010.52.03%20AM.jpeg?raw=true",
               },
               caption: sid,
             });
@@ -111,7 +111,7 @@ router.get("/", async (req, res) => {
         }
       });
     } catch (err) {
-      exec("pm2 restart Chathura-md");
+      exec("pm2 restart Chathura-Advanced");
       console.log("service restarted");
       ChathuraPair();
       await removeFile("./session");
